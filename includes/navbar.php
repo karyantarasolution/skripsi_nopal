@@ -1,42 +1,50 @@
 <?php
 $role = $_SESSION['role'];
 $current_page = basename($_SERVER['PHP_SELF']);
+
+// Fallback base_path jika belum terdefinisi di header
+if (!isset($base_path)) {
+    $dir = str_replace('\\', '/', dirname(__DIR__));
+    $root = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+    $base_path = str_replace($root, '', $dir);
+    if (substr($base_path, -1) !== '/') $base_path .= '/';
+}
 ?>
 
 <aside class="sidebar glass">
     <div class="sidebar-header">
-        <img src="/nopal_pkl/assets/img/logo.jpeg" alt="Logo">
+        <img src="<?php echo $base_path; ?>assets/img/logo.jpeg" alt="Logo">
         <span>GAPENSI PKL</span>
     </div>
     
     <div class="sidebar-menu">
         <?php if($role == 'admin'): ?>
-            <a href="/nopal_pkl/admin/index.php" class="menu-item <?= ($current_page == 'index.php') ? 'active' : '' ?>">
+            <a href="<?php echo $base_path; ?>admin/index.php" class="menu-item <?= ($current_page == 'index.php') ? 'active' : '' ?>">
                 <i class="fas fa-th-large"></i> Beranda Admin
             </a>
-            <a href="/nopal_pkl/admin/data_anggota/index.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>admin/data_anggota/index.php" class="menu-item">
                 <i class="fas fa-users"></i> Data Anggota
             </a>
-            <a href="/nopal_pkl/admin/verifikasi_iuran/index.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>admin/verifikasi_iuran/index.php" class="menu-item">
                 <i class="fas fa-money-check-alt"></i> Verifikasi Iuran
             </a>
-            <a href="/nopal_pkl/admin/laporan/index.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>admin/laporan/index.php" class="menu-item">
                 <i class="fas fa-file-pdf"></i> Laporan Cetak
             </a>
-            <a href="/nopal_pkl/admin/master_bidang/index.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>admin/master_bidang/index.php" class="menu-item">
                 <i class="fas fa-briefcase"></i> Master Bidang
             </a>
         <?php else: ?>
-            <a href="/nopal_pkl/anggota/index.php" class="menu-item <?= ($current_page == 'index.php') ? 'active' : '' ?>">
+            <a href="<?php echo $base_path; ?>anggota/index.php" class="menu-item <?= ($current_page == 'index.php') ? 'active' : '' ?>">
                 <i class="fas fa-home"></i> Beranda
             </a>
-            <a href="/nopal_pkl/anggota/data_usaha.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>anggota/data_usaha.php" class="menu-item">
                 <i class="fas fa-building"></i> Profil Usaha
             </a>
-            <a href="/nopal_pkl/anggota/iuran/index.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>anggota/iuran/index.php" class="menu-item">
                 <i class="fas fa-wallet"></i> Status Iuran
             </a>
-            <a href="/nopal_pkl/anggota/kartu_anggota/index.php" class="menu-item">
+            <a href="<?php echo $base_path; ?>anggota/kartu_anggota/index.php" class="menu-item">
                 <i class="fas fa-id-card"></i> Kartu Digital
             </a>
         <?php endif; ?>
@@ -52,7 +60,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 <p style="font-size: 0.7rem; color: var(--text-dim); text-transform: capitalize;"><?= $role ?></p>
             </div>
         </div>
-        <a href="/nopal_pkl/logout.php" class="btn btn-outline" style="width: 100%; border-radius: 20px; font-size: 0.75rem; text-align: center;">Keluar</a>
+        <a href="<?php echo $base_path; ?>logout.php" class="btn btn-outline" style="width: 100%; border-radius: 20px; font-size: 0.75rem; text-align: center;">Keluar</a>
     </div>
 </aside>
 
